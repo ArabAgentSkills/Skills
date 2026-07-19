@@ -35,6 +35,7 @@ The vendor list is source-backed but intentionally not final. Add vendors only w
 | Arabic Stopwords | arabic-nlp | Arab region | public | B | 65 | [arabic-nlp](skills/arabic-nlp/) |
 | Qalsadi | arabic-nlp | Arab region | public | B | 65 | [arabic-nlp](skills/arabic-nlp/) |
 | Farasa | Arabic NLP / Language Tools | Qatar, Arab region, QCRI | public | A | 40 | [arabic-nlp](skills/arabic-nlp/) |
+| Xquik | Growth Channels / Social Listening | Multi-market Arab/MENA | public | A | 90 | [mena-growth-channels](skills/mena-growth-channels/) |
 | Tabby | BNPL / Consumer Finance | UAE, Saudi Arabia, Kuwait, Bahrain, Qatar, Saudi, MENA | public | A | 80 | [mena-bnpl](skills/mena-bnpl/) |
 | Tamara | BNPL / Consumer Finance | Saudi Arabia, UAE, Kuwait, Bahrain, GCC | public | A | 80 | [mena-bnpl](skills/mena-bnpl/) |
 | Postpay | bnpl | UAE, Saudi Arabia | public | B | 75 | [mena-bnpl](skills/mena-bnpl/) |

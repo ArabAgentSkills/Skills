@@ -35,7 +35,10 @@ jobs:
           const regional = skills.filter((skill) => skill.skill_type === 'regional-intelligence');
           if (regional.length < 10) fail(`Expected at least 10 regional skills, found ${regional.length}`);
           if (!fs.existsSync('data/regional/countries.public.json')) fail('Missing regional country data');
+          const skillsById = new Map();
           for (const skill of skills) {
+            if (skillsById.has(skill.id)) fail(`${skill.id}: duplicate skill id`);
+            skillsById.set(skill.id, skill);
             const dir = path.join('skills', skill.id);
             const skillFile = path.join(dir, 'SKILL.md');
             const promptsFile = path.join(dir, 'evals', 'prompts.yml');
@@ -48,6 +51,27 @@ jobs:
             const promptText = fs.existsSync(promptsFile) ? fs.readFileSync(promptsFile, 'utf8') : '';
             const promptCount = (promptText.match(/\n  - id:/g) || []).length;
             if (promptCount < 5) fail(`${skill.id}: expected at least 5 eval prompts, found ${promptCount}`);
+          }
+          const vendorsById = new Map();
+          for (const vendor of vendors) {
+            if (vendorsById.has(vendor.id)) fail(`${vendor.id}: duplicate vendor id`);
+            vendorsById.set(vendor.id, vendor);
+            const skill = skillsById.get(vendor.skill_id);
+            if (!skill) fail(`${vendor.id}: unknown skill ${vendor.skill_id}`);
+            else if (!Array.isArray(skill.vendors) || !skill.vendors.includes(vendor.id)) {
+              fail(`${vendor.id}: missing from ${vendor.skill_id} vendor list`);
+            }
+            const vendorFile = path.join('skills', vendor.skill_id, 'vendors', `${vendor.id}.md`);
+            if (!fs.existsSync(vendorFile)) fail(`${vendor.id}: missing vendor file ${vendorFile}`);
+          }
+          for (const skill of skills) {
+            for (const vendorId of skill.vendors || []) {
+              const vendor = vendorsById.get(vendorId);
+              if (!vendor) fail(`${skill.id}: unknown vendor ${vendorId}`);
+              else if (vendor.skill_id !== skill.id) {
+                fail(`${skill.id}: vendor ${vendorId} belongs to ${vendor.skill_id}`);
+              }
+            }
           }
           const privateKeyNeedle = '-----BEGIN PRIVATE' + ' KEY-----';
           const tokenPattern = /(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})/;

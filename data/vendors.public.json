@@ -1721,5 +1721,26 @@
     ],
     "skill_id": "mena-payments",
     "status": "needs_review"
+  },
+  {
+    "id": "xquik",
+    "name": "Xquik",
+    "category": "growth-channels",
+    "countries": [
+      "Multi-market Arab/MENA"
+    ],
+    "docs_access": "public",
+    "docs_confidence": "A",
+    "source_quality_score": 90,
+    "source_urls": [
+      "https://docs.xquik.com",
+      "https://xquik.com/api/v1",
+      "https://xquik.com/openapi.json",
+      "https://docs.xquik.com/mcp/overview",
+      "https://xquik.com/.well-known/agent-skills/index.json",
+      "https://github.com/Xquik-dev/x-twitter-scraper"
+    ],
+    "skill_id": "mena-growth-channels",
+    "status": "needs_review"
   }
 ]
