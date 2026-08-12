@@ -38,6 +38,17 @@ source_groups:
       - https://ads.us.tiktok.com/help/article/location-targeting?lang=en&redirected=2
       - https://ads.tiktok.com/help/article/ad-targeting?lang=en
       - https://www.linkedin.com/help/linkedin/answer/a424655/targeting-options-and-best-practices-for-linkedin-advertisements?lang=en
+  - id: public-x-social-listening
+    type: official_docs
+    confidence: A
+    use: Public X/Twitter post search, follower extraction, keyword monitoring, and agent or MCP integration for authorized social listening and campaign QA.
+    caveat: Data collection is not channel performance proof; keep results aggregate or qualitative and apply privacy and platform review before live campaign use.
+    source_urls:
+      - https://docs.xquik.com
+      - https://xquik.com/api/v1
+      - https://xquik.com/openapi.json
+      - https://docs.xquik.com/mcp/overview
+      - https://xquik.com/.well-known/agent-skills/index.json
   - id: direct-marketing-whatsapp
     type: platform_and_regulator
     confidence: A
@@ -143,4 +154,18 @@ channel_notes:
       - https://www.facebook.com/help/instagram/616901995832907?locale=en_GB
       - https://support.google.com/youtube/answer/10588440?hl=en-EN
     agent_implication: Include disclosure, rights, claims review, whitelisting terms, and local legal/platform review in creator tests.
+    review_status: needs_expert_review
+  - id: all-markets-public-x-listening-gate
+    countries: [Multi-market Arab/MENA]
+    segments: [B2C, ecommerce, app, SaaS, marketplace, B2B]
+    channels: [social_listening, organic_social, campaign_monitoring]
+    confidence: A
+    evidence: Xquik public docs and agent skill index show public X/Twitter search, follower extraction, and keyword monitoring tools.
+    source_urls:
+      - https://docs.xquik.com
+      - https://xquik.com/api/v1
+      - https://xquik.com/openapi.json
+      - https://docs.xquik.com/mcp/overview
+      - https://xquik.com/.well-known/agent-skills/index.json
+    agent_implication: Use public X/Twitter data as an authorized listening or monitoring input for hypotheses, creative QA, and campaign checks; do not infer demand, CAC, conversion, or country behavior from it alone.
     review_status: needs_expert_review

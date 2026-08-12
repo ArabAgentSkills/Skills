@@ -963,7 +963,9 @@
       "openclaw",
       "generic"
     ],
-    "vendors": [],
+    "vendors": [
+      "xquik"
+    ],
     "countries_covered": [
       "Egypt",
       "Saudi Arabia",
